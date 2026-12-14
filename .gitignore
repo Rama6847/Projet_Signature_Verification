@@ -1,0 +1,6 @@
+# Ignorer les dossiers d'images lourdes
+data/raw/
+data/processed/
+*.png
+*.jpg
+*.jpeg
