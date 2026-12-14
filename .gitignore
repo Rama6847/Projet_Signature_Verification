@@ -1,6 +1,11 @@
-# Ignorer les dossiers d'images lourdes
-data/raw/
-data/processed/
+# Caches Python et Jupyter
+__pycache__/
+.ipynb_checkpoints/
+
+# Ignorer les images lourdes dans data/ mais garder les .csv
+data/*
+!data/*.csv
+!data/**/*.csv
 *.png
 *.jpg
 *.jpeg
