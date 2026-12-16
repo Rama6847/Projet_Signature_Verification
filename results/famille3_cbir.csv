@@ -1,0 +1,4 @@
+Embeddings,Requêtes,Base,mAP,P@1,P@5,P@10,Falsif. dans top-1 (%),Falsif. dans top-5 (%),Falsif. dans top-10 (%)
+DINOv2 fine-tuné (siamois),3134,6370,0.4777,0.7712,0.6307,0.5295,5.1053,5.986,6.3784
+DINOv2 brut,3134,6370,0.499,0.82,0.6773,0.565,6.2221,8.6407,9.499
+ResNet50 brut,3134,6370,0.3471,0.6662,0.5217,0.4295,7.1155,8.1366,8.178
