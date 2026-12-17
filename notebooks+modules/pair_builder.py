@@ -106,12 +106,12 @@ def verify_pairs(pairs_df, split_df):
     # 1) Aucune paire identique (path_a == path_b)
     assert (pairs_df["path_a"] != pairs_df["path_b"]).all(), "Paire identique détectée !"
 
-    # 2) Respect strict de l'isolation writer-independent (aucun signataire ne traverse deux splits)
+    # 2) Respect strict de l'isolation writer-independent (aucun signataire ne traverse deux splits) Un signataire doit donc appartenir exclusivement à un seul split (train, val ou test).
     signer_to_split = split_df.set_index("signer_id")["split"].to_dict()
     assert (pairs_df["signer_a"].map(signer_to_split) == pairs_df["split"]).all(), "Fuite sur signer_a !"
     assert (pairs_df["signer_b"].map(signer_to_split) == pairs_df["split"]).all(), "Fuite sur signer_b !"
 
-    # 3) Cohérence des labels
+    # 3) Cohérence des labels /les règles métier sur les labels
     assert set(pairs_df["label"].unique()) == {0, 1}
     assert (pairs_df.loc[pairs_df["label"] == 1, "signer_a"] == pairs_df.loc[pairs_df["label"] == 1, "signer_b"]).all()
 
